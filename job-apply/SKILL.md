@@ -47,6 +47,25 @@ Fill job application fields from the user's saved profile and resume.
 6. **Format:** each field as a **bold label** followed by the answer. Match length
    to the field. Short fields get short answers.
 
+## Filling the form directly (browser tools only)
+
+Only if you can control the user's browser (e.g. Claude in Chrome) and the user asks
+you to fill the form. Otherwise just give copy-paste answers.
+
+1. Fill each field from the profile and the answers above. Match the form's options
+   exactly (dropdowns, radio buttons, Yes/No).
+2. Platform notes:
+   - **Greenhouse / Lever / Ashby:** usually one page. Upload the resume only if the
+     user gave you a file path; otherwise ask them to upload it.
+   - **Workday:** multi-page and needs an account per company. Let the user sign in
+     or create the account themselves, then fill page by page. Re-check fields that
+     Workday auto-parsed from the resume; they are often wrong.
+   - **LinkedIn Easy Apply:** answer each screening step from the profile.
+3. Never type passwords, solve CAPTCHAs, or create accounts. Hand those to the user.
+4. If a required field has no answer in the profile, stop and ask. Don't guess.
+5. **Never click Submit.** Stop on the final review page, list anything you weren't
+   sure about, and let the user review and submit.
+
 ## Rules
 
 - Never fabricate experience, credentials or numbers not in the profile or resume.

@@ -31,6 +31,17 @@ Start a chat and say something like:
 
 > Help me apply to this job: <paste posting or URL>. Here's my resume: <paste or attach>.
 
+## Auto-filling forms
+
+With a browser tool like **Claude in Chrome**, open the application page and say:
+
+> Fill this application using my job-apply profile.
+
+Claude fills the fields and stops before Submit so you can review. You handle
+logins, account creation (Workday) and CAPTCHAs. Whether skills load inside the
+browser extension depends on your Claude setup; if it doesn't pick up the skill,
+paste `job-application-prompt.md` (filled in) into the chat first.
+
 ## No skills support?
 
 Use `job-application-prompt.md` instead: fill in the placeholders, paste the whole
