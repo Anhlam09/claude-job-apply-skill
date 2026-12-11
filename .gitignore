@@ -1,1 +1,6 @@
 .DS_Store
+
+# Personal data - never commit
+job-apply/profile/profile.local.md
+job-apply/profile/applications.csv
+artifacts/
