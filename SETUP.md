@@ -163,6 +163,8 @@ What happens:
 
 - **`Aside isn't running on this machine` / `LSCopyApplicationURLsForBundleIdentifier() failed`:**
   the app isn't installed or isn't open. See Part 2, step 1.
+- **`none of its profiles use account u1; they use u2`:** the CLI's default account isn't the one the browser is signed in to. Run `aside account list`, then `aside account use u2` (the account that lists a profile).
+- **`Warning: Aside requires sign-in for this account`:** `aside exec` still works if you've connected your own model provider in Aside. To use Aside's built-in models, sign in under **Settings > Account**.
 - **`aside guide` is an unknown command:** your CLI is old. Run `aside update`.
 - **It stopped at a login, CAPTCHA or 2FA code:** this is expected. Finish that step
   in the Aside tab, then tell Claude to continue.
