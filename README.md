@@ -30,6 +30,16 @@ empty on the form and asked about.
 You get a short fit check (eligibility, sponsorship, location, deal-breakers, then a
 score), followed by labelled copy-paste answers.
 
+## Resume review
+
+> Review my resume for this role: <posting URL>  (or: "score my resume for early-career SWE")
+
+You get a recruiter-style score (open source, projects, production, skills, AI
+fluency, plus bonuses and deductions) with evidence for each line, a link and
+GitHub check, ATS-parse problems, and the top fixes, written from facts already on
+your resume. With several resume versions, it says which to upload. The rubric is
+adapted from HackerRank's [hiring-agent](https://github.com/interviewstreet/hiring-agent).
+
 ## Fill and submit with Aside
 
 Set up Aside first ([SETUP.md, Part 2](SETUP.md#part-2-aside-fill-the-form-submit-on-yes)), then:
@@ -59,6 +69,7 @@ job-apply/
   reference/form-fields.md  how to write free-text and character-limited answers
   reference/web-research.md fetching postings (Aside for login walls), company research, trust rules
   reference/aside.md        fill -> verify -> report -> submit-on-yes procedure
+  reference/resume-review.md recruiter-screen resume scoring, link + GitHub checks, fixes
 ```
 
 ## No skills support?
@@ -77,6 +88,8 @@ for its privacy settings.
 
 The fit check, form-field rules and web-research rules are adapted from
 [MadsLorentzen/ai-job-search](https://github.com/MadsLorentzen/ai-job-search) (MIT).
+The resume-review rubric is adapted from
+[interviewstreet/hiring-agent](https://github.com/interviewstreet/hiring-agent) (MIT, HackerRank).
 
 ## License
 

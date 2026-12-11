@@ -9,7 +9,9 @@ description: >-
   it can also fill the form in the user's own signed-in browser, report back every
   value, and submit only after the user replies "yes". Use whenever the user is
   applying for a job, filling an application form, or asks to answer screening
-  questions on LinkedIn, Greenhouse, Lever, Workday, Ashby, or similar.
+  questions on LinkedIn, Greenhouse, Lever, Workday, Ashby, or similar. Also
+  reviews and scores a resume the way a technical recruiter screen would (or
+  picks the best resume variant for a posting), with concrete fixes.
 ---
 
 # job-apply
@@ -41,6 +43,12 @@ Paths below are relative to this skill's directory.
    `reference/fit-check.md` (hard gates first, then a short scored verdict). Show the
    verdict. If a hard gate fails, quote the posting and stop unless the user says
    to continue anyway.
+
+   **Resume check (optional, recommended when the fit check shows gaps or there
+   are several resume variants):** run `reference/resume-review.md` against this
+   posting. It scores the resume like a recruiter screen, checks the links and
+   GitHub, and lists the fixes. Use the best-scoring variant for the upload, and
+   show the top fixes before writing answers.
 
 5. **Research the company.** If web access is available, start from the company's
    own website (About, Mission, News/Blog, Products), never from links in the
@@ -109,6 +117,13 @@ re-show the changes and ask again. One yes submits one application.
   Workday auto-parsed from the resume, because they are often wrong.
 - **LinkedIn Easy Apply:** answer each step from the profile. The last step is
   "Submit application", which falls under the submit rule.
+
+## Resume review on its own
+
+When the user just wants a resume reviewed ("review my resume", "score my resume
+for <role>"), skip the form steps and follow `reference/resume-review.md`. With no
+posting, use the weight profile that matches the profile's `Target roles` and
+`Target level`.
 
 ## Rules
 
