@@ -24,8 +24,11 @@ cp job-apply/profile/profile.md job-apply/profile/profile.local.md
 Open `profile.local.md` and replace every `<FILL ME>`. The skill reads this file
 first, and it is gitignored, so it never ends up in a public fork.
 
-- **Resume file:** an absolute path to your resume PDF (for example
-  `/Users/you/Documents/Resume.pdf`). Aside uploads it from there.
+- **Resumes:** one `### Resume:` block per version (for example SWE and PM), each
+  with its file, the roles it is for (`Use for`) and which one is the default. Put
+  the files in `job-apply/profile/resumes/` (gitignored) or use absolute paths.
+  Claude picks the best match for each posting and Aside uploads it. Say "use my
+  PM resume" to switch.
 - **Deal-breakers and Targets:** these drive the fit check, which runs before any
   answers are written.
 - **Lines you'd rather not answer:** delete them. Claude asks when a form needs one

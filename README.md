@@ -30,6 +30,30 @@ empty on the form and asked about.
 You get a short fit check (eligibility, sponsorship, location, deal-breakers, then a
 score), followed by labelled copy-paste answers.
 
+## Several resumes
+
+Keep one resume per kind of role in your profile, for example SWE for engineering
+and PM for product roles:
+
+```markdown
+### Resume: SWE
+- File: swe.pdf
+- Use for: software engineer, backend, full-stack
+- Default: Yes
+
+### Resume: PM
+- File: pm.pdf
+- Use for: product manager, technical PM
+- Default: No
+```
+
+For each posting Claude picks the closest match, tells you which one and why
+(**Resume:** PM, shows 6 of 8 must-haves; next best SWE, 4 of 8), writes the answers
+from that resume only and uploads it. Say "use SWE" to switch: the answers that came
+from the resume are rewritten. Each resume can override a few answers (title, years
+of relevant experience, "why this kind of role", cover letter). The application log
+records which resume went out.
+
 ## Resume review
 
 > Review my resume for this role: <posting URL>  (or: "score my resume for early-career SWE")
@@ -37,7 +61,7 @@ score), followed by labelled copy-paste answers.
 You get a recruiter-style score (open source, projects, production, skills, AI
 fluency, plus bonuses and deductions) with evidence for each line, a link and
 GitHub check, ATS-parse problems, and the top fixes, written from facts already on
-your resume. With several resume versions, it says which to upload. The rubric is
+your resume. The rubric is
 adapted from HackerRank's [hiring-agent](https://github.com/interviewstreet/hiring-agent).
 
 ## Fill and submit with Aside
@@ -69,7 +93,9 @@ job-apply/
   reference/form-fields.md  how to write free-text and character-limited answers
   reference/web-research.md fetching postings (Aside for login walls), company research, trust rules
   reference/aside.md        fill -> verify -> report -> submit-on-yes procedure
+  reference/resume-select.md picks the best resume for a posting, switching
   reference/resume-review.md recruiter-screen resume scoring, link + GitHub checks, fixes
+  profile/resumes/          put resume files here (gitignored)
 ```
 
 ## No skills support?

@@ -19,9 +19,41 @@ The skill reads it first, and it is gitignored, so a public fork stays clean.
 - GitHub / portfolio: <FILL ME>
 - Pronouns: <FILL ME or delete>
 
-## Files (used for uploads when filling forms with Aside)
-- Resume file: <FILL ME: absolute path, e.g. /Users/me/Documents/Resume.pdf>
-- Cover letter file (optional): <FILL ME or delete>
+## Resumes (one per kind of role; Claude picks the best match for each posting)
+Keep one block per resume. Claude compares each posting with the `Use for` and
+`Keywords` lines, picks the closest resume, tells you which one and why, and
+uploads it. Say "use my PM resume" at any point to switch.
+
+- Resume folder: <FILL ME or delete (default: profile/resumes/ in this skill, which is gitignored)>
+- Ask me before using a resume when no block matches the role? Yes
+
+### Resume: SWE
+- File: <FILL ME: file name in the resume folder, or an absolute path, e.g. swe.pdf>
+- Use for: <FILL ME: role titles, e.g. software engineer, backend, full-stack, platform>
+- Keywords: <optional: skills this version stresses, e.g. Python, distributed systems, AWS>
+- Default: Yes
+- Overrides (optional; used instead of the general answers below when this resume is picked):
+  - Current / most recent title: <FILL ME or delete>
+  - Years of relevant experience: <FILL ME or delete>
+  - Why this kind of role: <FILL ME or delete>
+  - Cover letter file: <FILL ME or delete>
+
+### Resume: PM
+- File: <FILL ME, e.g. pm.pdf>
+- Use for: <FILL ME: e.g. product manager, technical PM, product owner>
+- Keywords: <optional: e.g. roadmaps, discovery, B2B SaaS, analytics>
+- Default: No
+- Overrides (optional):
+  - Current / most recent title: <FILL ME or delete>
+  - Years of relevant experience: <FILL ME or delete>
+  - Why this kind of role: <FILL ME or delete>
+  - Cover letter file: <FILL ME or delete>
+
+<!-- Copy a block to add another resume (e.g. "### Resume: Data science"). Delete
+blocks you don't use. One block with Default: Yes is enough to start. -->
+
+## Uploads
+- Cover letter file (optional, used when the picked resume has none): <FILL ME or delete>
 - Upload a cover letter when it's optional? <FILL ME: Yes / No>
 
 ## Work authorization

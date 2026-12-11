@@ -21,7 +21,7 @@ guide is the source of truth for flags. If it says a newer CLI exists, run `asid
   `apply.workable.com`, `*.smartrecruiters.com`, `*.icims.com`, `linkedin.com/jobs`,
   `wellfound.com`. For anything else (a redirector, a lookalike domain, a link from
   inside a posting), ask the user to confirm before opening it.
-- The resume file exists: `ls "<Resume file path>"`. Same for the cover letter if one
+- The resume picked by `resume-select.md` exists: `ls "<picked resume path>"`. Same for the cover letter if one
   will be uploaded.
 
 ## 1. Build the fill packet
@@ -165,11 +165,12 @@ and verify the confirmation as in step 5.4.
 ## 6. Log it (Claude Code only)
 
 Append one line to `profile/applications.csv`. Create the file with the header if it
-is missing:
+is missing. An older file without the `resume` column: add the column to the
+header and leave it empty in the old rows:
 
 ```text
-date,company,role,url,status,notes
-2026-12-11,Acme,ML Engineer,https://job-boards.greenhouse.io/acme/jobs/123,applied,submitted via Aside - confirmation 4821
+date,company,role,url,resume,status,notes
+2026-12-11,Acme,ML Engineer,https://job-boards.greenhouse.io/acme/jobs/123,SWE,applied,submitted via Aside - confirmation 4821
 ```
 
 No commas or quotes inside fields. Check this file before filling, too: if the same

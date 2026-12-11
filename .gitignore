@@ -4,3 +4,5 @@
 job-apply/profile/profile.local.md
 job-apply/profile/applications.csv
 artifacts/
+job-apply/profile/resumes/*
+!job-apply/profile/resumes/README.md
