@@ -50,9 +50,22 @@ and PM for product roles:
 For each posting Claude picks the closest match, tells you which one and why
 (**Resume:** PM, shows 6 of 8 must-haves; next best SWE, 4 of 8), writes the answers
 from that resume only and uploads it. Say "use SWE" to switch: the answers that came
-from the resume are rewritten. Each resume can override a few answers (title, years
-of relevant experience, "why this kind of role", cover letter). The application log
-records which resume went out.
+from the resume are rewritten.
+
+- **Setup in one line.** Say "set up my resumes from ~/Documents/resumes" (or attach
+  them): Claude reads each one and drafts the blocks for you to confirm.
+- **Tailored copies first.** Point the profile at a folder of per-company resumes (or
+  an [ai-job-search](https://github.com/MadsLorentzen/ai-job-search) tracker) and a
+  copy made for this company wins over the base resumes.
+- **Framing.** When versions word things differently (your title, the result you
+  lead with), the form answers follow the resume being uploaded.
+- **ATS check.** Before uploading, it reads the PDF the way a parser does: contact
+  details as text, reading order, date ranges Workday may drop, and a keyword table
+  (covered / synonym only / missing but you have it / real gap).
+- **Track record.** The log records which resume went out. Tell Claude what happened
+  ("Acme rejected me", "recruiter call from Acme") and ask "how are my resumes
+  doing?" to see responses and interviews per resume. Close calls use it as a
+  tiebreaker.
 
 ## Resume review
 
@@ -94,6 +107,8 @@ job-apply/
   reference/web-research.md fetching postings (Aside for login walls), company research, trust rules
   reference/aside.md        fill -> verify -> report -> submit-on-yes procedure
   reference/resume-select.md picks the best resume for a posting, switching
+  reference/ats-check.md    what an ATS parser reads from the PDF, keyword coverage
+  reference/tracking.md     application log, outcomes, per-resume track record
   reference/resume-review.md recruiter-screen resume scoring, link + GitHub checks, fixes
   profile/resumes/          put resume files here (gitignored)
 ```

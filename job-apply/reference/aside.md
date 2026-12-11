@@ -164,14 +164,6 @@ and verify the confirmation as in step 5.4.
 
 ## 6. Log it (Claude Code only)
 
-Append one line to `profile/applications.csv`. Create the file with the header if it
-is missing. An older file without the `resume` column: add the column to the
-header and leave it empty in the old rows:
-
-```text
-date,company,role,url,resume,status,notes
-2026-12-11,Acme,ML Engineer,https://job-boards.greenhouse.io/acme/jobs/123,SWE,applied,submitted via Aside - confirmation 4821
-```
-
-No commas or quotes inside fields. Check this file before filling, too: if the same
-company, role and URL is already `applied`, warn about a duplicate before going on.
+Append one row to `profile/applications.csv` with status `applied`, the resume used
+and the confirmation number in `notes`. The columns, the upgrade of older files and
+the duplicate check are in `reference/tracking.md`.

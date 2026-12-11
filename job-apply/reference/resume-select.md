@@ -1,94 +1,165 @@
 # Picking the resume for a posting
 
-The profile can hold several resumes, one per kind of role (SWE, PM, data science,
-forward-deployed...). Before writing answers or filling a form, pick the one that
-fits this posting best, say which one and why, and use it for everything after:
-the answers, the overrides and the upload.
+The profile holds one base resume per track (for example SWE, FDE, PM), and you may
+also have copies tailored to one company. Before writing answers or filling a form,
+pick the resume that fits this posting best, say which one and why, and use it for
+everything after: the answers, the framing, the overrides and the upload.
 
-## 1. Load the resume list
+The order of precedence:
+
+1. A resume the user pasted, attached or named.
+2. A tailored copy made for this company (and role).
+3. The best-matching base resume.
+
+## 1. Load the resumes
 
 Read every `### Resume: <name>` block in the profile's `## Resumes` section. Each has
-`File`, `Use for`, optional `Keywords`, `Default` and optional `Overrides`.
+`File`, `Use for`, and optionally `Keywords`, `Framing`, `Default` and `Overrides`.
 
 - **Resolve paths.** An absolute `File` is used as is. A bare file name is looked up
   in `Resume folder`, or in `profile/resumes/` when that line is missing.
 - **Check the files.** `ls` each path. A missing file is reported by name
   ("PM: pm.pdf not found") and that resume is skipped. Never fall back to another
-  resume without saying so.
+  resume without saying so. A `.tex` or other source file is not uploadable: say so.
 - **Old profiles.** A profile with only a `Resume file:` line has one resume, named
   after the file, used as the default.
-- **Pasted or attached resume.** If the user gives a resume in the conversation, use
-  that one for this application and skip the picking.
+- **Not set up yet.** Blocks whose `File` is still `<FILL ME...>` don't count. If no
+  block is usable and no resume is attached, ask for one (attach or paste), and
+  offer "set up my resumes" (below) so the next application doesn't ask.
 
 ## 2. The user's choice wins
 
-If the user names a resume ("use my PM resume", "apply with the SWE one"), use it.
-Match the name loosely (`pm`, `PM resume`, `product` all match `### Resume: PM`). If
-it matches none, list the names and ask. Skip to step 5.
+A pasted or attached resume is used for this application only. A named one ("use my
+PM resume") is matched loosely (`pm`, `PM resume`, `product` all match
+`### Resume: PM`). If the name matches nothing, list the names and ask. Go to step 5.
 
-## 3. Score each resume against the posting
+## 3. Look for a tailored copy
+
+Only when the profile has a `## Tailored resumes` section:
+
+- **Folder.** In `Tailored resume folder`, look for PDFs whose file name contains the
+  company name, lowercased, spaces and punctuation as `_` or `-` or dropped
+  (`acme_corp`, `acmecorp`). Base resume files never count as tailored.
+- **Tracker.** If `Tracker CSV` is set, find rows for this company and role
+  (case-insensitive) and read the `cv_file` column. A `.tex` path means the `.pdf`
+  next to it. Use it only if that PDF exists.
+- **Role.** If the company has several tailored copies, prefer one whose file name or
+  tracker row matches this role. If it's still ambiguous, list them and ask.
+- **Track.** Work out which base resume the copy came from (the tracker's role type,
+  the file name, or the resume's own headline) and use that block's `Framing`. If
+  unclear, read the framing off the copy itself.
+
+A tailored copy for the same company but a clearly different role (a PM copy for an
+engineering posting) doesn't count. Mention it and move on.
+
+If one is found, it is the pick: go to step 5 and show it, with the best base resume
+as the runner-up.
+
+## 4. Score the base resumes
 
 Keep this quick. It is a sort, not a review.
 
-1. **Role match (the main signal).** Compare the posting's title and its first
-   paragraph with each resume's `Use for` list. Same role family = strong match
-   ("Senior Backend Engineer" vs `software engineer, backend`). Adjacent family =
-   weak match ("Solutions Engineer" vs `software engineer`). Nothing in common = no
-   match.
-2. **Must-have coverage.** Take the posting's must-have requirements (the list the
-   fit check uses) and count how many each resume's text shows. Extract the text
-   with `pdftotext -layout <file> -`, or read the file. Count only what the resume
-   says, not what the person might know. `Keywords` lines help break ties but never
-   count as coverage on their own.
-3. **Rank** by role match first, then by must-have coverage.
+1. **Extract the text** of each resume as in `reference/ats-check.md` step 1. Count
+   only what the extracted text shows.
+2. **Role match (the main signal).** Compare the posting's title and first paragraph
+   with each resume's `Use for`. Same role family = strong ("Senior Backend Engineer"
+   vs `software engineer, backend`). Adjacent = weak ("Solutions Engineer" vs
+   `software engineer`). Nothing in common = none.
+3. **Must-have coverage.** Count how many must-haves from the requirements list
+   (SKILL.md step 2) each resume's text shows. `Keywords` only break ties; they never
+   count as coverage.
+4. **Rank** by role match, then coverage.
 
-## 4. Decide
+Decide:
 
-- **Clear winner** (best role match, and it covers at least as many must-haves as
-  any other): use it.
-- **Close call** (two resumes with the same role match within one must-have of each
-  other), or the user asked for the strongest option: run
-  `reference/resume-review.md` on both against this posting with the same weights,
-  and use the higher score.
-- **No resume matches the role:** use the `Default: Yes` resume. If the profile says
+- **Clear winner** (best role match and at least as much coverage as any other):
+  pick it.
+- **Close call** (same role match, within one must-have): check the track record in
+  `reference/tracking.md`. If one resume has 5+ decided applications to similar roles
+  and a clearly better response rate, prefer it and say why. Otherwise, for
+  engineering, ML and forward-deployed tracks (or when the user wants the strongest
+  option), run `reference/resume-review.md` on both with the same weights and pick
+  the higher score. Its rubric is built for technical roles, so for other tracks
+  (PM, design, operations...) show both with their coverage and ask the user.
+- **No match:** use the `Default: Yes` resume. If the profile says
   `Ask me before using a resume when no block matches the role? Yes`, ask first, and
   mention that the fit check may flag the role.
 
-## 5. Tell the user, in one line, before the answers
+## 5. Show the pick, then check it
+
+One line before the answers:
 
 ```markdown
-**Resume:** PM (`pm.pdf`). Matches "Product Manager, Growth" and shows 6 of 8 must-haves. Next best: SWE, 4 of 8. Say "use SWE" to switch.
+**Resume:** PM (`pm.pdf`). Matches "Product Manager, Growth", shows 6 of 8 must-haves. Next best: SWE, 4 of 8. Say "use SWE" to switch.
+**Resume:** tailored `resume_acme_pm.pdf` (made for Acme, PM track). Next best: PM base. Say "use PM" to switch.
 ```
 
-With only one resume, write `**Resume:** <name> (<file>)` and nothing else.
+Add the track record when there is one: `FDE so far: 4 interviews from 10 decided.`
+With only one resume, write `**Resume:** <name> (<file>)` and nothing more.
+
+Then run `reference/ats-check.md` steps 2-4 on the picked file and show its short
+output. A parse problem is reported, not blocking.
 
 ## 6. Use the picked resume everywhere
 
 - **Answers.** The picked resume is "the resume" for the fit check, every free-text
-  answer and every fact check. Never mix in claims from another resume: the
-  employer only sees the uploaded one, and the answers must not contradict it.
-- **Overrides.** Each line under the picked resume's `Overrides` replaces the general
-  profile value for this application (title, years of relevant experience, "Why this
-  kind of role", cover letter). A line that is missing or still `<FILL ME>` falls
-  back to the general profile.
-- **Uploads.** Upload the picked resume's file, and its cover letter if it has one,
-  otherwise the general `Cover letter file`.
-- **Log.** Write the resume's name in the `resume` column of
-  `profile/applications.csv`.
+  answer and every fact. Never mix in claims from another resume: the employer only
+  sees the uploaded one. A must-have that another resume shows but this one doesn't
+  can still go in an answer if the profile supports it (ats-check's "missing, you have
+  it").
+- **Framing.** Use the block's `Framing` line for anything the resume words its own
+  way: your title at each company, what you lead with, which results it claims. If a
+  form asks for your current title, give the one on this resume. Answers must never
+  contradict the uploaded file.
+- **Overrides.** Each line under `Overrides` replaces the general profile value for
+  this application. A missing or `<FILL ME>` line falls back to the profile.
+- **Uploads.** Upload the picked file, and its cover letter if it has one, otherwise
+  the general `Cover letter file`.
+- **Log.** Write the block name, or `tailored:<file name>`, in the `resume` column
+  (`reference/tracking.md`).
 
 ## Switching later
 
-When the user switches resumes after answers are written, re-run steps 5 and 6 and
-regenerate every answer that came from the resume: years of experience, "Why this
-role?", achievements and any screening answer that cites experience. Show what
+When the user switches resumes after answers are written, redo steps 5 and 6 and
+regenerate every answer that came from the resume: title, years of experience, "Why
+this role?", achievements and any screening answer that cites experience. Show what
 changed. If the form is already filled in Aside, re-upload the new file, re-check the
 fields the site parsed from it, and treat it as a change after approval: any earlier
 "yes" is spent.
 
+## Setting up resumes
+
+For "set up my resumes" with a folder (Claude Code) or several attached resumes
+(any setup):
+
+1. **Find them.** List the PDFs (and `.docx`) in the folder. Skip files whose name
+   or content shows they were made for one company: list those separately and offer
+   the folder as `Tailored resume folder`. Skip source files (`.tex`) and say a PDF
+   is needed to upload.
+2. **Read each one** (extract the text as in `reference/ats-check.md`) and draft a
+   block:
+   - **Name:** the track it targets (SWE, PM, Data science...), from its title and
+     summary, not its file name.
+   - **Use for:** 4-6 role titles that version fits, from its summary and the
+     profile's `Target roles`.
+   - **Keywords:** the skills it stresses, from its own skills section.
+   - **Framing:** the title it gives the user at each recent employer when the
+     versions differ, and what its summary leads with. Write only what the file says.
+   - **Default:** `Yes` for the one closest to the profile's `Target roles`, `No` for
+     the rest.
+3. **Flag near-duplicates** (two files with the same track and nearly the same text)
+   and ask which to keep. Run the date check from `ats-check.md` on each and mention
+   any flags once.
+4. **Show all the blocks** and ask the user to correct them. Then:
+   - Claude Code: write them into `profile/profile.local.md` (create it from
+     `profile.md` if missing), replacing the template's example blocks. Set
+     `Resume folder` to the folder.
+   - Claude.ai / desktop app: give the `## Resumes` section as text to paste into
+     `profile/profile.local.md`, and tell the user to copy the PDFs into
+     `job-apply/profile/resumes/`, then zip and upload the skill again.
+
 ## Adding or editing a resume
 
 When the user says "add my data science resume at ~/cv/ds.pdf for data scientist
-roles", append a `### Resume: Data science` block to `profile/profile.local.md` with
-`File`, `Use for`, and `Keywords` taken from the resume's own skills section, and set
-`Default: No`. Show the block and confirm it. Never change another block's `Default`
-without being asked.
+roles", draft one block as in step 2 above, with `Default: No`, show it and write it
+on confirmation. Never change another block's `Default` without being asked.
