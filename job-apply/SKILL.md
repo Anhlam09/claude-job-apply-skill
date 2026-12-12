@@ -109,7 +109,7 @@ unavailable:
 Aside drives the user's **own** browser profile, so their existing logins (LinkedIn,
 Workday, Greenhouse) work. The full procedure, the prompt to send and the
 verification snippets are in `reference/aside.md`. Read it before the first run.
-Setup instructions for the user are in the repo's `SETUP.md`.
+Aside setup instructions for the user are in the repo's `ASIDE-SETUP.md`.
 
 The short version:
 

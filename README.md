@@ -40,8 +40,9 @@ Need more help? See [SETUP.md](SETUP.md).
 - **Several resumes?** Claude picks the right one for each job and tells you why.
 - **Hiring software:** it checks that the software companies use to screen resumes
   can read yours.
-- **Form filling:** it needs the free [Aside](https://aside.com) browser. Nothing is
-  sent without your "yes", and you handle logins and captchas yourself.
+- **Form filling (optional, later):** needs the free [Aside](https://aside.com)
+  browser and Claude Code. Set it up with [ASIDE-SETUP.md](ASIDE-SETUP.md) once the
+  skill works. Nothing is sent without your "yes".
 - **Privacy:** your profile and resumes stay on your computer and are never uploaded
   to GitHub.
 

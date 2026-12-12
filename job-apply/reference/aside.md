@@ -13,7 +13,7 @@ guide is the source of truth for flags. If it says a newer CLI exists, run `asid
 
 - `aside --version` works and `aside account status` shows a signed-in account. If
   you get `Aside isn't running on this machine`, the Aside **app** is not installed
-  or not open. Point the user to `SETUP.md`.
+  or not open. Point the user to `ASIDE-SETUP.md`.
 - You have the copy-paste answers from SKILL.md step 6, and the fit check passed (or
   the user chose to continue anyway).
 - The application URL is on the employer's own domain or a known ATS:
