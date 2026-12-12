@@ -1,137 +1,53 @@
 # Claude Job Apply Skill
 
-A Claude skill that fills out job applications for you. Save your info once, then
-give Claude a job posting (and your resume). It checks your fit and writes
-ready-to-paste answers for "Why this company?", "Why this role?", salary, work
-authorization, start date, EEO questions and custom screening questions.
+**Stop typing the same answers into every job application.**
 
-With the [Aside](https://aside.com) browser, it can also **fill the form in your own
-signed-in browser**, show you every value it entered, and **submit only after you
-reply "yes"**.
+Tell Claude about yourself once. Then give it a job link, and it will:
 
-It never makes things up: anything missing is marked `[NEEDS INPUT: ...]`, or left
-empty on the form and asked about.
+1. tell you if the job is a good fit
+2. pick the best of your resumes for it
+3. write your answers (why this company, salary, start date and so on)
+4. fill in the form for you, if you want, and **wait for your "yes"** before sending
 
-**Full setup instructions, including Aside: [SETUP.md](SETUP.md).**
+It never makes things up. If it doesn't know something, it asks.
 
-## Quick start
+## Setup (10 minutes)
 
-1. Clone or download this repo.
-2. `cp job-apply/profile/profile.md job-apply/profile/profile.local.md`, then replace
-   every `<FILL ME>` (`profile.local.md` is gitignored). **Don't put passwords in it.**
-3. Install the skill: `cp -r job-apply ~/.claude/skills/` (Claude Code), or zip the
-   `job-apply` folder and upload it under **Settings > Capabilities > Skills**
-   (Claude.ai / desktop).
+1. **Download:** click the green **Code** button, then **Download ZIP**, and unzip it.
+2. **Your info:** copy `job-apply/profile/profile.md` to `profile.local.md` in the
+   same folder, and fill in every `<FILL ME>`. Don't put passwords in it.
+3. **Install:**
+   - **Claude app or Claude.ai:** zip the `job-apply` folder and upload it under
+     **Settings > Capabilities > Skills**.
+   - **Claude Code:** `ln -s "$PWD/job-apply" ~/.claude/skills/job-apply`
+4. **Resumes:** attach your resumes and say **"set up my resumes"**.
 
-## Use
+Need more help? See [SETUP.md](SETUP.md).
 
-> Help me apply to this job: <paste posting or URL>. Here's my resume: <paste or attach>.
+## What to say
 
-You get a short fit check (eligibility, sponsorship, location, deal-breakers, then a
-score), followed by labelled copy-paste answers.
+| Say this | You get |
+|---|---|
+| "Help me apply to this job: *(link)*" | A fit check, the best resume, and your answers |
+| "Apply with Aside: *(link)*" | The same, plus the form filled in for you |
+| "Use my PM resume" | A switch to that resume, with the answers rewritten |
+| "Review my resume for this job" | A score and the top fixes |
+| "Acme rejected me" | An updated application log |
+| "How are my resumes doing?" | Which resume gets the most replies |
 
-## Several resumes
+## Good to know
 
-Keep one resume per kind of role in your profile, for example SWE for engineering
-and PM for product roles:
-
-```markdown
-### Resume: SWE
-- File: swe.pdf
-- Use for: software engineer, backend, full-stack
-- Default: Yes
-
-### Resume: PM
-- File: pm.pdf
-- Use for: product manager, technical PM
-- Default: No
-```
-
-For each posting Claude picks the closest match, tells you which one and why
-(**Resume:** PM, shows 6 of 8 must-haves; next best SWE, 4 of 8), writes the answers
-from that resume only and uploads it. Say "use SWE" to switch: the answers that came
-from the resume are rewritten.
-
-- **Setup in one line.** Say "set up my resumes from ~/Documents/resumes" (or attach
-  them): Claude reads each one and drafts the blocks for you to confirm.
-- **Tailored copies first.** Point the profile at a folder of per-company resumes (or
-  an [ai-job-search](https://github.com/MadsLorentzen/ai-job-search) tracker) and a
-  copy made for this company wins over the base resumes.
-- **Framing.** When versions word things differently (your title, the result you
-  lead with), the form answers follow the resume being uploaded.
-- **ATS check.** Before uploading, it reads the PDF the way a parser does: contact
-  details as text, reading order, date ranges Workday may drop, and a keyword table
-  (covered / synonym only / missing but you have it / real gap).
-- **Track record.** The log records which resume went out. Tell Claude what happened
-  ("Acme rejected me", "recruiter call from Acme") and ask "how are my resumes
-  doing?" to see responses and interviews per resume. Close calls use it as a
-  tiebreaker.
-
-## Resume review
-
-> Review my resume for this role: <posting URL>  (or: "score my resume for early-career SWE")
-
-You get a recruiter-style score (open source, projects, production, skills, AI
-fluency, plus bonuses and deductions) with evidence for each line, a link and
-GitHub check, ATS-parse problems, and the top fixes, written from facts already on
-your resume. The rubric is
-adapted from HackerRank's [hiring-agent](https://github.com/interviewstreet/hiring-agent).
-
-## Fill and submit with Aside
-
-Set up Aside first ([SETUP.md, Part 2](SETUP.md#part-2-aside-fill-the-form-submit-on-yes)), then:
-
-> Apply to this job with Aside: <application URL>
-
-1. Aside opens the form in your browser and fills it from your profile and the
-   tailored answers. It stops **before** Submit.
-2. Claude re-reads the form to check every field, then reports back with a table of
-   values, the uploads, the free-text answers, the questions only you can answer,
-   and any "I certify" checkboxes.
-3. You reply **yes** to submit, or say what to change. Nothing is sent before your
-   yes, and any change after it needs a new yes.
-4. It submits, checks the confirmation page, saves it as a PDF and logs the
-   application to `job-apply/profile/applications.csv`.
-
-You handle logins, account creation (Workday) and CAPTCHAs: Claude hands you the tab
-in Aside when it hits one. It never types passwords.
-
-## What's in the skill
-
-```
-job-apply/
-  SKILL.md                  workflow and rules
-  profile/profile.md        template -> copy to profile.local.md
-  reference/fit-check.md    hard gates + quick score before applying
-  reference/form-fields.md  how to write free-text and character-limited answers
-  reference/web-research.md fetching postings (Aside for login walls), company research, trust rules
-  reference/aside.md        fill -> verify -> report -> submit-on-yes procedure
-  reference/resume-select.md picks the best resume for a posting, switching
-  reference/ats-check.md    what an ATS parser reads from the PDF, keyword coverage
-  reference/tracking.md     application log, outcomes, per-resume track record
-  reference/resume-review.md recruiter-screen resume scoring, link + GitHub checks, fixes
-  profile/resumes/          put resume files here (gitignored)
-```
-
-## No skills support?
-
-Use `job-application-prompt.md` instead: fill in the placeholders, paste the whole
-file into any Claude chat (or a Project's instructions), then paste your resume and
-the job posting.
-
-## Privacy
-
-Your filled-in profile has personal info. Keep it in `profile.local.md`, which is
-gitignored. Aside runs in your real browser profile with your cookies. See SETUP.md
-for its privacy settings.
+- **Several resumes?** Claude picks the right one for each job and tells you why.
+- **Hiring software:** it checks that the software companies use to screen resumes
+  can read yours.
+- **Form filling:** it needs the free [Aside](https://aside.com) browser. Nothing is
+  sent without your "yes", and you handle logins and captchas yourself.
+- **Privacy:** your profile and resumes stay on your computer and are never uploaded
+  to GitHub.
 
 ## Credits
 
-The fit check, form-field rules and web-research rules are adapted from
-[MadsLorentzen/ai-job-search](https://github.com/MadsLorentzen/ai-job-search) (MIT).
-The resume-review rubric is adapted from
-[interviewstreet/hiring-agent](https://github.com/interviewstreet/hiring-agent) (MIT, HackerRank).
+Parts are adapted from [ai-job-search](https://github.com/MadsLorentzen/ai-job-search)
+and HackerRank's [hiring-agent](https://github.com/interviewstreet/hiring-agent) (both MIT).
 
-## License
-
-MIT
+MIT License
