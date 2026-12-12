@@ -17,7 +17,7 @@ on a role they can't take, or one that won't take them.
 
 ## 2. Score (0-100 each, one line of evidence each)
 
-- **Skills:** required skills covered by the resume/profile. Count the must-haves separately from the nice-to-haves.
+- **Skills:** items from the requirements list (SKILL.md step 2) that the picked resume's extracted text or the profile shows. Count the must-haves separately from the nice-to-haves.
 - **Experience:** years and level asked vs. what the resume shows. Note when the role is a stretch (asks 5+ years more) or a step down.
 - **Motivation:** how well the role matches the profile's `Target roles` and the "why are you looking" answer.
 

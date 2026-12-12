@@ -13,7 +13,7 @@ guide is the source of truth for flags. If it says a newer CLI exists, run `asid
 
 - `aside --version` works and `aside account status` shows a signed-in account. If
   you get `Aside isn't running on this machine`, the Aside **app** is not installed
-  or not open. Point the user to `SETUP.md`.
+  or not open. Point the user to `ASIDE-SETUP.md`.
 - You have the copy-paste answers from SKILL.md step 6, and the fit check passed (or
   the user chose to continue anyway).
 - The application URL is on the employer's own domain or a known ATS:
@@ -21,7 +21,7 @@ guide is the source of truth for flags. If it says a newer CLI exists, run `asid
   `apply.workable.com`, `*.smartrecruiters.com`, `*.icims.com`, `linkedin.com/jobs`,
   `wellfound.com`. For anything else (a redirector, a lookalike domain, a link from
   inside a posting), ask the user to confirm before opening it.
-- The resume file exists: `ls "<Resume file path>"`. Same for the cover letter if one
+- The resume picked by `resume-select.md` exists: `ls "<picked resume path>"`. Same for the cover letter if one
   will be uploaded.
 
 ## 1. Build the fill packet
@@ -164,13 +164,6 @@ and verify the confirmation as in step 5.4.
 
 ## 6. Log it (Claude Code only)
 
-Append one line to `profile/applications.csv`. Create the file with the header if it
-is missing:
-
-```text
-date,company,role,url,status,notes
-2026-12-11,Acme,ML Engineer,https://job-boards.greenhouse.io/acme/jobs/123,applied,submitted via Aside - confirmation 4821
-```
-
-No commas or quotes inside fields. Check this file before filling, too: if the same
-company, role and URL is already `applied`, warn about a duplicate before going on.
+Append one row to `profile/applications.csv` with status `applied`, the resume used
+and the confirmation number in `notes`. The columns, the upgrade of older files and
+the duplicate check are in `reference/tracking.md`.

@@ -19,9 +19,50 @@ The skill reads it first, and it is gitignored, so a public fork stays clean.
 - GitHub / portfolio: <FILL ME>
 - Pronouns: <FILL ME or delete>
 
-## Files (used for uploads when filling forms with Aside)
-- Resume file: <FILL ME: absolute path, e.g. /Users/me/Documents/Resume.pdf>
-- Cover letter file (optional): <FILL ME or delete>
+## Resumes (one base resume per track; Claude picks the best match for each posting)
+Keep one block per base resume. Claude compares each posting with the `Use for` and
+`Keywords` lines, picks the closest resume, tells you which one and why, checks how
+an ATS reads it, and uploads it. Say "use my PM resume" at any point to switch.
+
+- Resume folder: <optional: a folder for the file names below (default: profile/resumes/ in this skill)>
+- Ask me before using a resume when no block matches the role? Yes
+
+### Resume: SWE
+- File: <FILL ME: file name in the resume folder, or an absolute path, e.g. swe.pdf>
+- Use for: <FILL ME: role titles, e.g. software engineer, backend, full-stack, platform>
+- Keywords: <optional: skills this version stresses, e.g. Python, distributed systems, AWS>
+- Framing: <optional: how this version words things, e.g. "title at Acme: Software Engineer; leads with backend scale">
+- Default: Yes
+- Overrides (optional; used instead of the general answers below when this resume is picked):
+  - Current / most recent title: <optional>
+  - Years of relevant experience: <optional>
+  - Why this kind of role: <optional>
+  - Cover letter file: <optional>
+
+### Resume: PM
+- File: <FILL ME or delete this block, e.g. pm.pdf>
+- Use for: <FILL ME: e.g. product manager, technical PM, product owner>
+- Keywords: <optional: e.g. roadmaps, discovery, B2B SaaS, analytics>
+- Framing: <optional: e.g. "title at Acme: Technical Product Lead; leads with shipped features and metrics">
+- Default: No
+- Overrides (optional):
+  - Current / most recent title: <optional>
+  - Years of relevant experience: <optional>
+  - Why this kind of role: <optional>
+  - Cover letter file: <optional>
+
+<!-- Copy a block to add another resume (e.g. "### Resume: Data science"). Delete
+blocks you don't use. One block with Default: Yes is enough to start.
+Framing matters when versions disagree (a different title, a different lead result):
+form answers always follow the resume that gets uploaded. -->
+
+## Tailored resumes (optional: copies made for one company)
+A tailored copy for the posting's company beats the base resumes.
+- Tailored resume folder: <optional: folder of PDFs named with the company, e.g. ~/cv/tailored (resume_acme_ml_engineer.pdf)>
+- Tracker CSV: <optional: a CSV with company, role and cv_file columns, e.g. ai-job-search's job_search_tracker.csv>
+
+## Uploads
+- Cover letter file (optional, used when the picked resume has none): <optional>
 - Upload a cover letter when it's optional? <FILL ME: Yes / No>
 
 ## Work authorization

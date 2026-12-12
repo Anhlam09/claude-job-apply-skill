@@ -151,7 +151,7 @@ Weights: <profile name or "derived from posting">
   link, or cut**. They may never invent metrics, titles, users or skills. If a
   number would help but isn't known, write `[NEEDS INPUT: number]` and ask.
 - Don't list "open source" as a strength when it's only personal repos.
-- Comparing variants: score each against the same posting with the same weights,
-  then recommend one for the upload.
+- Comparing resumes (called from `resume-select.md` on a close call): score each
+  against the same posting with the same weights, then recommend one for the upload.
 - This score simulates a screen. It is not a prediction of the hiring outcome, so
   say so once.
