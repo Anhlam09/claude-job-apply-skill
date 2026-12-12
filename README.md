@@ -1,46 +1,76 @@
 # Claude Job Apply Skill
 
 A Claude skill that fills out job applications for you. Save your info once, then
-give Claude a job posting (and your resume) and get ready-to-paste answers for
-"Why this company?", "Why this role?", salary, work authorization, start date,
-EEO questions and custom screening questions.
+give Claude a job posting (and your resume). It checks your fit and writes
+ready-to-paste answers for "Why this company?", "Why this role?", salary, work
+authorization, start date, EEO questions and custom screening questions.
 
-It never makes things up: anything missing is marked `[NEEDS INPUT: ...]`.
+With the [Aside](https://aside.com) browser, it can also **fill the form in your own
+signed-in browser**, show you every value it entered, and **submit only after you
+reply "yes"**.
 
-## Setup
+It never makes things up: anything missing is marked `[NEEDS INPUT: ...]`, or left
+empty on the form and asked about.
 
-1. Download this repo (green **Code** button → **Download ZIP**) and unzip it.
-2. Open `job-apply/profile/profile.md` and replace every `<FILL ME>` with your info.
-   Delete lines you don't want to answer. **Don't put passwords in it.**
+**Full setup instructions, including Aside: [SETUP.md](SETUP.md).**
 
-## Install
+## Quick start
 
-**Claude.ai / Claude desktop app**
-1. Zip the `job-apply` folder (the folder itself, so the zip contains `job-apply/SKILL.md`).
-2. Go to **Settings → Capabilities → Skills** and upload the zip.
-   (Skills must be available on your plan and enabled.)
-
-**Claude Code**
-```bash
-cp -r job-apply ~/.claude/skills/
-```
+1. Clone or download this repo.
+2. `cp job-apply/profile/profile.md job-apply/profile/profile.local.md`, then replace
+   every `<FILL ME>` (`profile.local.md` is gitignored). **Don't put passwords in it.**
+3. Install the skill: `cp -r job-apply ~/.claude/skills/` (Claude Code), or zip the
+   `job-apply` folder and upload it under **Settings > Capabilities > Skills**
+   (Claude.ai / desktop).
 
 ## Use
 
-Start a chat and say something like:
-
 > Help me apply to this job: <paste posting or URL>. Here's my resume: <paste or attach>.
 
-## Auto-filling forms
+You get a short fit check (eligibility, sponsorship, location, deal-breakers, then a
+score), followed by labelled copy-paste answers.
 
-With a browser tool like **Claude in Chrome**, open the application page and say:
+## Resume review
 
-> Fill this application using my job-apply profile.
+> Review my resume for this role: <posting URL>  (or: "score my resume for early-career SWE")
 
-Claude fills the fields and stops before Submit so you can review. You handle
-logins, account creation (Workday) and CAPTCHAs. Whether skills load inside the
-browser extension depends on your Claude setup; if it doesn't pick up the skill,
-paste `job-application-prompt.md` (filled in) into the chat first.
+You get a recruiter-style score (open source, projects, production, skills, AI
+fluency, plus bonuses and deductions) with evidence for each line, a link and
+GitHub check, ATS-parse problems, and the top fixes, written from facts already on
+your resume. With several resume versions, it says which to upload. The rubric is
+adapted from HackerRank's [hiring-agent](https://github.com/interviewstreet/hiring-agent).
+
+## Fill and submit with Aside
+
+Set up Aside first ([SETUP.md, Part 2](SETUP.md#part-2-aside-fill-the-form-submit-on-yes)), then:
+
+> Apply to this job with Aside: <application URL>
+
+1. Aside opens the form in your browser and fills it from your profile and the
+   tailored answers. It stops **before** Submit.
+2. Claude re-reads the form to check every field, then reports back with a table of
+   values, the uploads, the free-text answers, the questions only you can answer,
+   and any "I certify" checkboxes.
+3. You reply **yes** to submit, or say what to change. Nothing is sent before your
+   yes, and any change after it needs a new yes.
+4. It submits, checks the confirmation page, saves it as a PDF and logs the
+   application to `job-apply/profile/applications.csv`.
+
+You handle logins, account creation (Workday) and CAPTCHAs: Claude hands you the tab
+in Aside when it hits one. It never types passwords.
+
+## What's in the skill
+
+```
+job-apply/
+  SKILL.md                  workflow and rules
+  profile/profile.md        template -> copy to profile.local.md
+  reference/fit-check.md    hard gates + quick score before applying
+  reference/form-fields.md  how to write free-text and character-limited answers
+  reference/web-research.md fetching postings (Aside for login walls), company research, trust rules
+  reference/aside.md        fill -> verify -> report -> submit-on-yes procedure
+  reference/resume-review.md recruiter-screen resume scoring, link + GitHub checks, fixes
+```
 
 ## No skills support?
 
@@ -50,8 +80,16 @@ the job posting.
 
 ## Privacy
 
-Your filled-in profile has personal info. If you fork this repo, don't commit your
-filled-in `profile.md` to a public repo.
+Your filled-in profile has personal info. Keep it in `profile.local.md`, which is
+gitignored. Aside runs in your real browser profile with your cookies. See SETUP.md
+for its privacy settings.
+
+## Credits
+
+The fit check, form-field rules and web-research rules are adapted from
+[MadsLorentzen/ai-job-search](https://github.com/MadsLorentzen/ai-job-search) (MIT).
+The resume-review rubric is adapted from
+[interviewstreet/hiring-agent](https://github.com/interviewstreet/hiring-agent) (MIT, HackerRank).
 
 ## License
 
