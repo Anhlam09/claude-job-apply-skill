@@ -46,6 +46,10 @@ Need more help? See [SETUP.md](SETUP.md).
 - **Privacy:** your profile and resumes stay on your computer and are never uploaded
   to GitHub.
 
+## Author
+
+Created by **Anh Lam** ([@Anhlam09](https://github.com/Anhlam09)), with contributions from [Brendan Dang](https://github.com/itsbrendandang).
+
 ## Credits
 
 Parts are adapted from [ai-job-search](https://github.com/MadsLorentzen/ai-job-search)
