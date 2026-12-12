@@ -1,75 +1,127 @@
-# Setup: Aside browser (optional)
+# Let Claude fill in forms for you (Aside setup)
 
-Do [SETUP.md](SETUP.md) first: Aside adds form filling on top of the skill. It needs
-Claude Code or another terminal agent (not Claude.ai).
+Once this is set up, you give Claude a job link and it fills in the application
+in your browser. It **stops before Submit**, shows you everything it entered, and
+only sends when you reply **yes**.
 
-[Aside](https://aside.com) is an AI browser. Claude controls it through the `aside`
-CLI, and it runs in **your own** browser profile, so the sites you're signed in to
-(LinkedIn, Workday, Greenhouse, the email that receives codes) just work.
+**Before you start:**
+- The skill already works ([SETUP.md](SETUP.md)).
+- You use **Claude Code** in the Terminal. This doesn't work in the Claude app or
+  Claude.ai.
+- You're on a **Mac**.
 
-You need **both** the app and the CLI. With only the CLI installed, every command
-fails with `Aside isn't running on this machine`.
+It takes about 10 minutes.
 
-## 1. Install the app
+---
 
-Download it from <https://aside.com/download>, move it to `/Applications`, open it,
-and sign in. Aside is macOS-first. On Linux or Windows, run it on a Mac and use
-remote control (step 6).
+## Step 1: Install the Aside app
 
-## 2. Install the CLI
+1. Download it from **<https://aside.com/download>**.
+2. Drag it into your **Applications** folder.
+3. Open it and sign in.
+
+Keep Aside open whenever you want Claude to fill in forms.
+
+## Step 2: Install the Aside command
+
+Open **Terminal** and paste:
 
 ```bash
-curl -fsSL https://releases.aside.com/install.sh | bash   # installs ~/.local/bin/aside
+curl -fsSL https://releases.aside.com/install.sh | bash
+```
+
+Then check it worked:
+
+```bash
 aside --version
 ```
 
-If you get `command not found`:
-`echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc && exec zsh`.
-Keep it current with `aside update`. Claude runs it when the CLI says a newer
-version exists.
-
-## 3. Check the CLI can reach the app
-
-With Aside open:
+You should see a version number.
+**Says `command not found`?** Paste this, then try again:
 
 ```bash
-aside account status   # the signed-in account
-aside host profiles    # your browser profiles
-aside skills list      # built-in site skills (LinkedIn, Gmail, ...)
-aside guide            # the usage guide Claude reads before each run
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc && exec zsh
 ```
 
-If you have several browser profiles, set the one with your job-search logins as
-the default: `aside account use u0:<profile-id>`.
+## Step 3: Check the two can talk
 
-## 4. Sign in to job sites in Aside, once, by hand
+With the Aside app open, paste:
 
-Open Aside and sign in to LinkedIn, any ATS accounts you already have (Workday
-tenants, iCIMS, SmartRecruiters) and the email inbox that gets verification codes.
-Claude never types passwords, creates accounts or solves CAPTCHAs. When it hits
-one, it hands you the tab in Aside and waits. Signing in ahead of time means most
-runs go straight through.
+```bash
+aside account status
+```
 
-## 5. Smoke test
+It should show your Aside account. If it says **`Aside isn't running`**, open
+the Aside app and try again.
+
+## Step 4: Sign in to job sites in Aside (once)
+
+In the **Aside app**, sign in to:
+
+- LinkedIn
+- your email (for the verification codes job sites send)
+- any job-site accounts you already have (for example Workday)
+
+Claude never types passwords. Signing in now means it won't get stuck later.
+
+## Step 5: Test it
 
 ```bash
 aside repl "const p = await openTab('https://example.com'); console.log(await p.title())"
 ```
 
-It should print `Example Domain`, and a tab opens in Aside.
+A tab should open in Aside, and Terminal should print **`Example Domain`**.
+You're done.
 
-## 6. (Only if Aside runs on another machine)
+---
 
-On the Mac running Aside, turn on **Settings > Developers > Remote control**. Here,
-run `aside login` and confirm the code under **Settings > Account > Devices**. Then
-run `aside host list` and `aside host use <host>`.
+## How to use it
 
-## 7. Claude Code permissions (recommended)
+Open Claude Code and say:
 
-Leave `aside exec` and `aside repl` **unapproved**, so Claude Code asks before each
-call. That prompt is a second check on top of the skill's own "submit only on yes"
-rule. To cut down on prompts, pre-approve only read-only commands in
-`.claude/settings.local.json`:
+> Apply to this job with Aside: *(paste the application link)*
+
+Here's what happens:
+
+1. Claude checks the job is a fit and picks your best resume.
+2. Aside fills in the form. **It stops before Submit.**
+3. Claude shows you a table of everything it entered.
+4. You reply **yes** to send, or tell it what to change.
+5. It submits, saves the confirmation, and logs the application.
+
+**Nothing is sent without your "yes".** If you change anything after saying yes,
+it asks again.
+
+**You do these yourself:** logging in, creating new accounts (Workday often asks),
+and "I'm not a robot" checks. When Claude hits one, it hands you the tab in Aside.
+Finish that step there, then tell Claude **"continue"**.
+
+---
+
+## Something not working?
+
+| You see | Do this |
+|---|---|
+| `Aside isn't running on this machine` | Open the Aside app. |
+| `command not found: aside` | Redo the `command not found` fix in Step 2. |
+| `none of its profiles use account u1; they use u2` | Run `aside account use u2` (use the account it names). |
+| `Aside requires sign-in for this account` | In Aside, sign in under **Settings > Account**. |
+| `aside guide` is an unknown command | Run `aside update`. |
+| Resume upload fails, or Aside asks for folder access | Click **Allow** for the folder with your resume. |
+| Some fields changed after the resume uploaded | Normal: job sites auto-fill from your resume. Claude fixes them. Point out any it missed. |
+| It seems stuck | Run `aside session list`, then `aside session stop <id>`. Nothing gets submitted. |
+
+---
+
+<details>
+<summary><b>Extra settings (optional)</b></summary>
+
+**Several browser profiles in Aside?** Pick the one you're signed in to job sites
+with: run `aside host profiles`, then `aside account use u0:<profile-id>`.
+
+**Claude Code permissions.** Leave `aside exec` and `aside repl` unapproved, so
+Claude Code asks before each one. It's a second safety check. To skip prompts for
+read-only commands only, add this to `.claude/settings.local.json`:
 
 ```json
 { "permissions": { "allow": [
@@ -78,43 +130,17 @@ rule. To cut down on prompts, pre-approve only read-only commands in
 ] } }
 ```
 
-## Privacy settings (optional)
-
-- CLI runs stay off Aside's chat list by default. `aside settings save-sessions enable`
-  puts them on it, which is handy for reviewing what happened.
+**Privacy.**
 - `aside settings analytics disable` turns off usage analytics.
-- Your application log (`job-apply/profile/applications.csv`) and your
-  `profile.local.md` are gitignored.
+- `aside settings save-sessions enable` shows Claude's runs in Aside's chat list,
+  so you can look back at what happened.
+- Your profile and application log stay on your computer and never go to GitHub.
 
-## Using it
+**Aside on a different Mac.** On that Mac, turn on **Settings > Developers > Remote
+control**. On this computer, run `aside login` and approve the code under
+**Settings > Account > Devices**. Then run `aside host list` and
+`aside host use <host>`.
 
-> Apply to this job with Aside: <application URL>
+**Keep it updated:** `aside update`.
 
-What happens:
-1. A fit check (hard gates, then a score). It stops if you're ineligible.
-2. Tailored answers for every field.
-3. Aside fills the form and stops **before** Submit.
-4. Claude re-reads the form, then shows you a table of every value, the uploads,
-   the free-text answers, the questions it needs you to answer, and any
-   "I certify" checkboxes.
-5. You reply **yes**, or say what to change. Nothing is sent before your yes, and
-   any change after your yes needs a fresh one.
-6. It submits, confirms the confirmation page, saves it as a PDF, and logs the row.
-
-## Troubleshooting
-
-- **`Aside isn't running on this machine` / `LSCopyApplicationURLsForBundleIdentifier() failed`:**
-  the app isn't installed or isn't open. See step 1 above.
-- **`none of its profiles use account u1; they use u2`:** the CLI's default account isn't the one the browser is signed in to. Run `aside account list`, then `aside account use u2` (the account that lists a profile).
-- **`Warning: Aside requires sign-in for this account`:** `aside exec` still works if you've connected your own model provider in Aside. To use Aside's built-in models, sign in under **Settings > Account**.
-- **`aside guide` is an unknown command:** your CLI is old. Run `aside update`.
-- **It stopped at a login, CAPTCHA or 2FA code:** this is expected. Finish that step
-  in the Aside tab, then tell Claude to continue.
-- **Workday wants a new account:** create it yourself in Aside, then continue.
-- **The resume upload fails or Aside asks for folder access:** approve access to the
-  folder holding your resume. Aside's default Guard mode asks before reading files
-  outside its workspace.
-- **Fields got overwritten after the upload:** ATS resume parsing does this. Claude
-  re-checks and fixes those fields before the review. Point out any it missed.
-- **A run is stuck:** `aside session list`, then `aside session stop <id>`. The tab
-  stays open and nothing is submitted.
+</details>
